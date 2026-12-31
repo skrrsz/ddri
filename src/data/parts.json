@@ -1,0 +1,65 @@
+{
+  "schema": {
+    "fields": ["id", "name", "brand", "family", "slot", "tier", "tris", "params", "palette", "fit"],
+    "slots": ["seat", "wheel_rim", "wheels", "kit", "spoiler", "cage", "knob"],
+    "fit": "chassis id array or \"*\""
+  },
+  "parts": [
+    {
+      "id": "w_steelie",
+      "name": "Banded Steelie",
+      "brand": "OEM",
+      "family": "steelie",
+      "slot": "wheels",
+      "tier": 1,
+      "tris": 420,
+      "params": {
+        "diameter": 15,
+        "width": 8,
+        "dish": 0.09,
+        "spokes": 0,
+        "lipDepth": 0.07,
+        "finish": "satin",
+        "centerColor": "#3A3A3A",
+        "boltPattern": 4
+      },
+      "palette": ["#3A3A3A"],
+      "fit": ["*"]
+    },
+    {
+      "id": "s_oem_sport",
+      "name": "OEM Sport",
+      "brand": "OEM",
+      "family": "oem_sport",
+      "slot": "seat",
+      "tier": 1,
+      "tris": 260,
+      "params": {
+        "wingHeight": 0.06,
+        "bolsterDepth": 0.05,
+        "fabricStyle": "flat",
+        "shellColor": "#2A2A2A"
+      },
+      "palette": ["#2A2A2A"],
+      "fit": ["*"]
+    },
+    {
+      "id": "r_flat3",
+      "name": "Flat 3 Spoke",
+      "brand": "Nardi",
+      "family": "flat3",
+      "slot": "wheel_rim",
+      "tier": 2,
+      "tris": 160,
+      "params": {
+        "diameter": 350,
+        "dish": 0.02,
+        "rimMaterial": "leather",
+        "stripeColor": "#C41E1E",
+        "stripePattern": "none"
+      },
+      "palette": ["#C41E1E"],
+      "fit": ["*"]
+    }
+  ]
+}

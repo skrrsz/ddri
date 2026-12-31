@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sil80",
+    "name": "Sileighty",
+    "bodyType": "fastback",
+    "length": 4520,
+    "width": 1690,
+    "height": 1290,
+    "wheelbase": 2475,
+    "trackF": 1460,
+    "trackR": 1480,
+    "mass": 1195,
+    "lightStyle": "fixed",
+    "archStyle": "flat"
+  }
+]

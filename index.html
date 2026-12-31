@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111" />
+    <title>Apex Pad</title>
+    <meta name="description" content="Stage 1 3D RWD drift physics sandbox with parametric chassis geometry, Magic Formula tires, and touch/keyboard/gamepad controls." />
+    <meta property="og:title" content="Apex Pad" />
+    <meta property="og:description" content="Stage 1 3D RWD drift physics sandbox with parametric chassis geometry, Magic Formula tires, and touch/keyboard/gamepad controls." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-state="playing">
+    <canvas id="game-canvas" data-testid="game-canvas" aria-label="3D drift simulation viewport"></canvas>
+
+    <div id="hud" aria-live="off">
+      <div class="hud-top">
+        <div class="top-actions">
+          <button type="button" id="btn-camera" class="icon-btn" title="Camera view [C]" aria-label="Switch camera view">Cam</button>
+          <button type="button" id="btn-reset" class="icon-btn" title="Reset car [R]" aria-label="Reset car">Reset</button>
+          <button type="button" id="btn-garage" class="icon-btn" title="Garage [G]" aria-label="Toggle garage" aria-expanded="false">Garage</button>
+          <button type="button" id="btn-garage-menu" class="icon-btn" title="Customization menu" aria-label="Toggle customization menu" aria-expanded="false" hidden>Customizar</button>
+          <button type="button" id="btn-settings" class="icon-btn" title="Settings" aria-label="Toggle settings" aria-expanded="false">Config</button>
+          <button type="button" id="btn-fullscreen" class="icon-btn" title="Fullscreen landscape" aria-label="Enter landscape fullscreen" aria-pressed="false">Full</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="tach-cluster">
+          <div class="speed-readout">
+            <span class="speed-value" id="hud-speed">0</span>
+            <span class="hud-kicker">km/h</span>
+          </div>
+          <div class="gear-box" id="hud-gear" aria-label="Current gear">N</div>
+        </div>
+        <div class="rpm-bar-track" aria-label="Engine RPM">
+          <div class="rpm-bar-fill" id="hud-rpm-bar"></div>
+        </div>
+        <div class="rpm-meta">
+          <span id="hud-rpm">900 rpm</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span id="hud-chassis-label">Sileighty</span>
+        </div>
+      </div>
+
+      <div class="controls-hint" id="controls-hint">
+        Arrows Drive · Space Handbrake · C Camera · R Reset · G Garage
+      </div>
+    </div>
+
+    <div id="touch-layer" aria-label="Touch driving controls">
+      <div id="steer-zone" aria-label="Drag horizontally to steer">
+        <div id="steer-knob" hidden></div>
+      </div>
+      <div id="arrow-controls" style="display: none;" aria-label="Arrow steering controls">
+        <button type="button" id="btn-steer-left" class="pedal steer-btn" aria-label="Steer left">◀</button>
+        <button type="button" id="btn-steer-right" class="pedal steer-btn" aria-label="Steer right">▶</button>
+      </div>
+      <div id="pedal-zone">
+        <button type="button" id="btn-handbrake" class="pedal pedal-hb" aria-label="Handbrake">HB</button>
+        <div class="pedal-row">
+          <button type="button" id="btn-brake" class="pedal pedal-brake" aria-label="Brake">BRK</button>
+          <button type="button" id="btn-throttle" class="pedal pedal-gas" aria-label="Throttle">GAS</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="garage-panel" class="garage-panel" aria-label="Garage" hidden>
+      <div class="garage-head">
+        <h2 class="garage-title">Garage</h2>
+        <button type="button" id="btn-garage-close" class="icon-btn" aria-label="Close garage">Close</button>
+      </div>
+      <div class="garage-body" id="garage-body">
+        <p class="garage-empty">Stage 1 stub — tuning and parts unlock in a later stage.</p>
+      </div>
+    </aside>
+
+    <aside id="settings-panel" class="garage-panel" aria-label="Settings" hidden>
+      <div class="garage-head">
+        <h2 class="garage-title">Config</h2>
+        <button type="button" id="btn-settings-close" class="icon-btn" aria-label="Close settings">Close</button>
+      </div>
+      <div class="settings-tabs" role="tablist">
+        <button type="button" class="settings-tab active" role="tab" data-tab-target="tab-general" aria-selected="true">Geral</button>
+      </div>
+      <div class="garage-body">
+        <div id="tab-general" class="tab-panel">
+          <div class="setting-row">
+            <button type="button" id="btn-open-camera-settings" class="icon-btn" style="width: 100%; text-align: left;">Câmera</button>
+          </div>
+          <div class="setting-row" id="general-controls-group">
+            <span class="setting-label">Controles</span>
+            <div class="setting-options">
+              <label class="control-radio-option">
+                <input type="radio" name="carControlMode" value="arrows" checked />
+                <span>Setas</span>
+              </label>
+              <label class="control-radio-option">
+                <input type="radio" name="carControlMode" value="tilt" />
+                <span>Inclinação</span>
+              </label>
+            </div>
+          </div>
+          <p id="tilt-status" class="tilt-status" hidden></p>
+        </div>
+      </div>
+    </aside>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

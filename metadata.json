@@ -1,0 +1,6 @@
+{
+  "name": "Apex Pad",
+  "description": "Stage 1 3D RWD drift physics sandbox with parametric chassis geometry, Magic Formula tires, and touch/keyboard/gamepad controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
