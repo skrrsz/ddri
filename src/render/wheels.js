@@ -201,7 +201,7 @@ function findWheelNode(root, aliases) {
   return match;
 }
 
-function makeFallbackWheel(radius = 0.314, width = 0.205) {
+function makeFallbackWheel(radius = 0.3135, width = 0.205) {
   const group = new THREE.Group();
   const tire = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, width, 20).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1c1f24, roughness: 0.85 }));
   tire.castShadow = true; tire.receiveShadow = true;
@@ -210,7 +210,7 @@ function makeFallbackWheel(radius = 0.314, width = 0.205) {
   return group;
 }
 
-export function createWheelRig(gltfScene, wheelStates = DEFAULT_CORNERS, { root = null, radius = 0.314, wheelNames = {}, fallback = true } = {}) {
+export function createWheelRig(gltfScene, wheelStates = DEFAULT_CORNERS, { root = null, radius = 0.3135, wheelNames = {}, fallback = true } = {}) {
   const rootGroup = root || new THREE.Group();
   const extracted = extractGlbWheels(gltfScene, rootGroup);
   if (Object.keys(extracted).length) return { rootGroup, rig: extracted };

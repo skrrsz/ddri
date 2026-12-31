@@ -1,15 +1,55 @@
 [
   {
-    "id": "sil80",
-    "name": "Sileighty",
-    "bodyType": "fastback",
-    "length": 4520,
+    "id": "s13",
+    "name": "Silvia S13 K's",
+    "bodyType": "coupe",
+    "length": 4470,
     "width": 1690,
     "height": 1290,
     "wheelbase": 2475,
-    "trackF": 1460,
-    "trackR": 1480,
-    "mass": 1195,
+    "trackF": 1465,
+    "trackR": 1460,
+    "mass": 1170,
+    "frontBias": 0.55,
+    "turningRadiusM": 4.7,
+    "trunkL": 244,
+    "doors": 2,
+    "seats": 4,
+    "tireSize": "205/60R15 91H",
+    "wheelDiameterIn": 15,
+    "interior": {
+      "lengthMm": 1650,
+      "widthMm": 1430,
+      "heightMm": 1065
+    },
+    "engine": {
+      "code": "SR20DET",
+      "cylinders": 4,
+      "valves": 16,
+      "displacementCc": 1998,
+      "boreMm": 86.0,
+      "strokeMm": 86.0,
+      "compressionRatio": 8.5,
+      "peakPowerPs": 205,
+      "peakPowerKw": 151,
+      "peakPowerRpm": 6000,
+      "peakTorqueNm": 274.6,
+      "peakTorqueKgfm": 28.0,
+      "peakTorqueRpm": 4000
+    },
+    "transmission": {
+      "code": "FS5W71C",
+      "type": "manual",
+      "gears": [3.321, 1.902, 1.308, 1.0, 0.759],
+      "reverse": 3.382
+    },
+    "performance": {
+      "zeroToHundredS": 6.5,
+      "topSpeedKmh": 230,
+      "jpSpeedLimiterKmh": 180,
+      "weightToPowerKgPs": 5.7,
+      "weightToPowerKgKw": 7.76
+    },
     "lightStyle": "fixed",
     "archStyle": "flat"
   }

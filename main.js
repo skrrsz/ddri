@@ -52,8 +52,8 @@ async function boot() {
   async function initCar(url = S13_MODEL_URL, opts = {}) {
     if (glbRig?.root) sceneCtx.scene.remove(glbRig.root);
     const rig = createGlbCarRig(sceneCtx.scene, url, {
-      targetLength: 4.54,
-      tireRadius: 0.314,
+      targetLength: 4.47,
+      tireRadius: 0.3135,
       yawOffset: 0,
       wheelStates: vehicle.wheels,
       ...opts,

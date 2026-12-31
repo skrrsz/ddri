@@ -6,7 +6,7 @@ export const SUSPENSION_SPEC = {
   wheelbaseM: 2.475,
   trackFrontM: 1.465,
   trackRearM: 1.460,
-  frontWeightShare: 0.53, // ~53% dianteira / 47% traseira
+  frontWeightShare: 0.55, // 55% dianteira / 45% traseira
   frontArchitecture: 'MacPherson Strut',
   rearArchitecture: 'Multi-Link',
 

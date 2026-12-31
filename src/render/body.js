@@ -46,7 +46,7 @@ function makeContactShadow(w, l) {
 }
 
 const GLB_DEFAULTS = {
-  targetLength: 4.54, tireRadius: 0.314, yawOffset: 0,
+  targetLength: 4.47, tireRadius: 0.3135, yawOffset: 0,
   spinSign: 1, steerSign: 1, fallbackWheels: true,
   wheelNames: { fl: '', fr: '', rl: '', rr: '' },
 };
@@ -114,7 +114,7 @@ export function autoScaleCar(mesh, wheelStates = [], targetLength = 4.47) {
   return scaleFactor;
 }
 
-function buildFallbackBody(targetLength = 4.54, tireRadius = 0.314) {
+function buildFallbackBody(targetLength = 4.47, tireRadius = 0.3135) {
   const group = new THREE.Group();
   group.name = 'fallbackBody';
   const len = targetLength;

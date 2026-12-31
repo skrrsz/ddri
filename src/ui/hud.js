@@ -117,7 +117,7 @@ export function createHud({ onReset, onCycleCamera, onToggleGarage }) {
       elRpmBar.classList.toggle('high', vehicle.rpm >= 5800 && vehicle.rpm < 7150);
     }
 
-    const cname = chassis?.name || 'Sileighty';
+    const cname = chassis?.name || "Silvia S13 K's";
     if (cname !== last.chassis && elChassis) {
       last.chassis = cname;
       elChassis.textContent = cname;

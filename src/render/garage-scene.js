@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const CAR_LENGTH_M = 4.54;
+const CAR_LENGTH_M = 4.47;
 const RAW_CAR_TARGET_SIZE = 0.28;
 const RAW_CAR_POS = { x: 0.08, y: 0, z: 0.05 };
 const RAW_CAR_YAW = Math.PI / 4;

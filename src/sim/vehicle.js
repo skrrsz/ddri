@@ -7,11 +7,11 @@ import { SUSPENSION_SPEC, calcWheelRateNm } from './suspension.js';
 const DEG = Math.PI / 180, RAD2DEG = 180 / Math.PI, clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v)), LABELS = ['FL', 'FR', 'RL', 'RR'];
 
 export const VEHICLE_SPEC = {
-  engine: 'SR20DET Redtop (2.0L DOHC 16V, T25G)', diffType: 'VLSD',
-  mass: 1210, yawInertia: 1860, cgHeight: 0.53, frontBias: 0.535,
+  engine: 'SR20DET (2.0L 16V Turbo, 205 PS / 151 kW)', diffType: 'VLSD',
+  mass: 1170, yawInertia: 1800, cgHeight: 0.53, frontBias: 0.55,
   wheelbase: 2.475, trackF: 1.465, trackR: 1.46, groundClearance: 0.145, gravity: 9.81,
   spring: 68000, springRate: 68000, travel: 0.14,
-  muF: 1.1, muR: 0.93, rearToeRad: 0.1 * DEG, wheelRadius: 0.314,
+  muF: 1.1, muR: 0.93, rearToeRad: 0.1 * DEG, wheelRadius: 0.3135,
   gears: [3.321, 1.902, 1.308, 1.0, 0.759], reverseGear: -3.382, finalDrive: 4.083, driveLoss: 0.14,
   peakTorque: 274.6, peakRpm: 4000, redline: 7000, fuelCutRpm: 7150, idleRpm: 780,
   boostBarMax: 0.5, turboLag: 0.34, fuelTankL: 60, speedLimiterKmh: 180,
@@ -34,15 +34,20 @@ function makeWheel(label, i, trackF, trackR, lF, lR, fzF, fzR) {
 }
 
 export function createVehicle(chassis = {}) {
-  const mass = Number.isFinite(chassis.massOverride) ? chassis.massOverride : VEHICLE_SPEC.mass;
+  const mass = Number.isFinite(chassis.massOverride)
+    ? chassis.massOverride
+    : Number.isFinite(chassis.mass)
+      ? chassis.mass
+      : VEHICLE_SPEC.mass;
+  const frontBias = Number.isFinite(chassis.frontBias) ? chassis.frontBias : VEHICLE_SPEC.frontBias;
   const wheelbase = Number.isFinite(chassis.wheelbase) ? chassis.wheelbase * 0.001 : VEHICLE_SPEC.wheelbase;
   const trackF = Number.isFinite(chassis.trackF) ? chassis.trackF * 0.001 : VEHICLE_SPEC.trackF;
   const trackR = Number.isFinite(chassis.trackR) ? chassis.trackR * 0.001 : VEHICLE_SPEC.trackR;
-  const lF = wheelbase * (1 - VEHICLE_SPEC.frontBias), lR = wheelbase * VEHICLE_SPEC.frontBias;
-  const fzF = mass * VEHICLE_SPEC.gravity * VEHICLE_SPEC.frontBias * 0.5, fzR = mass * VEHICLE_SPEC.gravity * (1 - VEHICLE_SPEC.frontBias) * 0.5;
+  const lF = wheelbase * (1 - frontBias), lR = wheelbase * frontBias;
+  const fzF = mass * VEHICLE_SPEC.gravity * frontBias * 0.5, fzR = mass * VEHICLE_SPEC.gravity * (1 - frontBias) * 0.5;
   const wheels = LABELS.map((label, i) => makeWheel(label, i, trackF, trackR, lF, lR, fzF, fzR));
   return {
-    spec: { ...VEHICLE_SPEC, mass, wheelbase, trackF, trackR, lF, lR },
+    spec: { ...VEHICLE_SPEC, mass, frontBias, wheelbase, trackF, trackR, lF, lR },
     x: 0, y: 0, z: 0, vx: 0, vz: 0, yaw: 0, yawRate: 0,
     axLocal: 0, azLocal: 0, ax: 0, ay: 0, rollDeg: 0, diveDeg: 0, pitch: 0, roll: 0,
     steerAngle: 0, steer: 0, steerLimitRad: 40 * DEG, gear: 1, rpm: VEHICLE_SPEC.idleRpm,
@@ -82,7 +87,8 @@ export function resetVehicle(v, pose = null) {
 
 export function engineTorqueAt(rpm, boostBar = 0) {
   if (rpm <= VEHICLE_SPEC.idleRpm) return 78;
-  const d = (rpm - VEHICLE_SPEC.peakRpm) / 2150;
+  // Tuned to hit 274.6 Nm (28.0 kgf·m) @ 4000 rpm and ~240.9 Nm (~205 PS / 151 kW) @ 6000 rpm
+  const d = (rpm - VEHICLE_SPEC.peakRpm) / 3500;
   const shape = clamp(0.56 + 0.44 * Math.exp(-d * d), 0.52, 1.0);
   const boostGain = 0.74 + 0.26 * clamp(boostBar / VEHICLE_SPEC.boostBarMax, 0, 1);
   const cut = rpm >= VEHICLE_SPEC.fuelCutRpm ? 0.08 : rpm > VEHICLE_SPEC.redline ? Math.max(0.25, 1 - (rpm - VEHICLE_SPEC.redline) / 200) : 1;
@@ -162,8 +168,8 @@ export function stepVehicle(v, input, dt) {
     const kSpring = w.isFront ? SUSPENSION_SPEC.springRateFrontNm : SUSPENSION_SPEC.springRateRearNm;
     const kWheel = calcWheelRateNm(kSpring, mr);
     const staticFz = w.isFront
-      ? sp.mass * sp.gravity * SUSPENSION_SPEC.frontWeightShare * 0.5
-      : sp.mass * sp.gravity * (1 - SUSPENSION_SPEC.frontWeightShare) * 0.5;
+      ? sp.mass * sp.gravity * sp.frontBias * 0.5
+      : sp.mass * sp.gravity * (1 - sp.frontBias) * 0.5;
 
     // Deslocamento da roda a partir da variação de carga dividido pela taxa na roda (k_wheel)
     const deltaForce = w.fz - staticFz;

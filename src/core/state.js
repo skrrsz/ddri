@@ -3,16 +3,18 @@
 const STORAGE_KEY = 'apex_pad_state_v1';
 
 export const DEFAULT_CHASSIS = {
-  id: 'sil80',
-  name: 'Sileighty',
-  bodyType: 'fastback',
-  length: 4520,
+  id: 's13',
+  name: "Silvia S13 K's",
+  bodyType: 'coupe',
+  length: 4470,
   width: 1690,
   height: 1290,
   wheelbase: 2475,
-  trackF: 1460,
-  trackR: 1480,
-  mass: 1195,
+  trackF: 1465,
+  trackR: 1460,
+  mass: 1170,
+  frontBias: 0.55,
+  turningRadiusM: 4.7,
   lightStyle: 'fixed',
   archStyle: 'flat',
 };
@@ -83,7 +85,7 @@ export function syncEquippedPartState(state, slot, partId) {
 }
 
 export const state = {
-  activeChassisId: 'sil80',
+  activeChassisId: 's13',
   cameraMode: 'chase', // 'chase' | 'locked' | 'cockpit'
   controlMode: 'arrows', // 'arrows' | 'tilt'
   cameraSettings: { ...DEFAULT_CAMERA_MODE_SETTINGS.chase },
@@ -204,7 +206,7 @@ export function applyLoadedData(chassisRows, partsPayload) {
   state.data.chassisList = validChassis.length ? validChassis : [DEFAULT_CHASSIS];
 
   const found = state.data.chassisList.find((c) => c.id === state.activeChassisId)
-    || state.data.chassisList.find((c) => c.id === 'sil80')
+    || state.data.chassisList.find((c) => c.id === 's13')
     || state.data.chassisList[0];
   state.activeChassis = found || DEFAULT_CHASSIS;
   state.activeChassisId = state.activeChassis.id;

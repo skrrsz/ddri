@@ -15,7 +15,7 @@ export function createGarage(state, { onToggle, onSelectChassis, onEquipPart, on
     if (!body) return;
     body.textContent = '';
 
-    const chassisList = (state.data.chassisList || []).filter((c) => c.id === 'sil80');
+    const chassisList = state.data.chassisList || [];
     const compatibleParts = (state.data.parts || []).filter((p) => isPartCompatible(p, state.activeChassisId));
 
     // Seção 1: Chassis
